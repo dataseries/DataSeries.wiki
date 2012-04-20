@@ -7,7 +7,7 @@ A [brief article describing DataSeries](http://www.hpl.hp.com/techreports/2009/H
 You have several options for getting DataSeries:
 
 1. You can install DataSeries from [the binary package releases](Installing from binary packages).
-1. You can build DataSeries from [the tar file source releases](Building from tar file releases).
+1. You can build DataSeries from [the tar file source releases](Building from source releases).
 1. You can build DataSeries from [the current git repository](Building from version control).
 
 # Available data-sets
