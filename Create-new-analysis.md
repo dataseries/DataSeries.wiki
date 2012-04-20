@@ -1,3 +1,3 @@
-One of the most common uses of dataseries is to perform an analysis over some existing data file.  To do this, start by running dstypes2cxx <input.ds>; then edit the file.
+One of the most common uses of dataseries is to perform an analysis over some existing data file.  To do this, start by running dstypes2cxx _input.ds_; then edit the resulting output.
 
 ...
