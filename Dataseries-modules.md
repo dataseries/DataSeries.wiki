@@ -1,0 +1,1 @@
+There are many dataseries modules that you can re-use.  They include: DSExpr, DStoTextModule, IndexSourceModule, MinMaxIndexModule, PrefetchBufferModule, RowAnalysisModule, SequenceModule, TypeIndexModule.
