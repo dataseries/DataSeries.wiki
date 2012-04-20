@@ -6,9 +6,9 @@ A [brief article describing DataSeries](http://www.hpl.hp.com/techreports/2009/H
 # Getting DataSeries
 You have several options for getting DataSeries:
 
-1. You can install DataSeries from [the binary package releases](Installing from binary packages).
-1. You can build DataSeries from [the tar file source releases](Building from source releases).
-1. You can build DataSeries from [the current git repository](Building from version control).
+1. You can install DataSeries from [[the binary package releases|Installing from binary packages]].
+1. You can build DataSeries from [[the tar file source releases|Building from source releases]].
+1. You can build DataSeries from [[the current git repository|Building from version control]].
 
 # Available data-sets
 Some of the data that we have stored and analyzed is [available for public use](http://apotheca.hpl.hp.com/pub/datasets/).  The SNIA IOTTA working group also makes [data available in DataSeries](http://iotta.snia.org/traces/) and several other formats.  
