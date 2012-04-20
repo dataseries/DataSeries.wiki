@@ -2,6 +2,8 @@ DataSeries' data model is conceptually very similar to that used by relational d
 
 A dataseries file starts with a file header, is followed by a type extent, zero or more user-data extents, an index extent and a file trailer.  The figure below shows this organization. The extent-type and index extents are the same as the other extents in the file except that their names and extent-types are hard-coded in the library.
 
+![DataSeries file format](figures/file-format.png)
+
 When a file is read, first the header will be read, then the trailer, the index extent and the type extent.  The index is needed to locate individual extents by type, and the trailer is needed to locate the index extent since it's size will not be known at the time of writing. 
 
 # File header
