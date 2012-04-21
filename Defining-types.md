@@ -27,13 +27,15 @@ they definition of the field (opt_) or affect the way the field is transformed b
 <table border="1">
 <tr> <th>attribute</th> <th>description</th> </tr>
 
-<tr> <td>opt_nullable</td> <td>Determines whether a field may be null in addition to the values for it's type.</td> </tr>
+<tr> <td>opt_nullable</td> <td>Indicates values in this column can be null or a value of the field type. This option is implemented by generating a hidden boolean column that determines if the value is null. <b>Note:</b> fields default to not-null.</td> </tr>
 
-<tr> <td>pack_relative</td> <td>Delta-encoding compared to the same field in the previous row, or another field on the same row (for byte, int32, int64, and double)</td> </tr>
+<tr> <td>opt_doublebase=<i>base-value</i></td> <td>Specifies a relative base for doubles.  This is used to gain additional precision in the double without losing the absolute value.  This option was thought to be useful for storing timestamps with nanosecond precision, but it turned out to be difficult to program.  We later found that using int64's with a units of 2^-32 seconds worked better.   Hence this option is deprecated.</td>
 
-<tr> <td>pack_unique</td> <td>Field should be stored only once (for variable32 only)</td> </tr>
+<tr> <td>pack_relative</td> <td>Specifies that this field should be packed relative to another field.  This delta encoding option is useful for compressing time stamps and other values which may be large but are usually close to the previous value in the same field or the value of a different field in the same row.  In particular it means that if <i>field-name</i> is the same as the current field's name, the previous row's value will be subtracted from the current row's value before the data is compressed, and otherwise from the value of the other field in the same row.  This feature is only supported for int32, int64, and double fields.  For double fields it is required that the fields be packed with pack_scale as well to eliminate precision issues.</td> </tr>
 
-<tr> <td>pack_scale</td> <td>Precision of doubles (for double only)</td> </tr>
+<tr> <td>pack_unique</td> <td>Specifies that each unique variable32 value should only be packed once within that extent.  This option applies across all variable32 fields with pack_unique enabled.  For fields with many repeated values this option can significantly increase the effective compression ratio because it entirely removes duplicate data within that extent (compression algorithms only remove it partially).</td> </tr>
+
+<tr> <td>pack_scale=<i>precision</i></td> <td>This option specifies the precision to use for double values; in particular it means that the double will be multiplied by 1/<i>precision</i>, and rounded to an integer before being compressed, with the reverse transform applied after the data is uncompressed.  This option is useful because values that are stored as doubles sometimes accumulate pseudo-random bits in the low digits.  These pseudo-random bits contain no useful information and reduce the achievable compression. This option improves compression by removing the pseudo-random bits in the low bits of doubles by scaling and rounding the double.  <b>Note:</b>If your values are not integer multiples of <i>scale-value</i>, then specifying this option will generate warnings.  These warnings are intended to help you avoid accidentally losing precision.</td> </tr>
 
 <tr> <td>comment</td> <td>Just a text comment for this field (stored only once in the type extent). While this attribute technically fits with all the "arbitrary" ones, it has become somewhat of a convention.</td> </tr>
 
