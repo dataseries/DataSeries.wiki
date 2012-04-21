@@ -17,8 +17,30 @@ The columns in an extent type are referred to as fields.  The following types ar
 <tr> <td>fixedwidth</td> <td>A fixed-width sequence of bytes.</td></tr>
 </table>
 
+# Attributes
 
-# Field attributes
+In addition to the types that are supported, there are a number of options that can be applied to the data types.  Core options are either of the form opt_*, or pack_*; the former extend or change the values available to applications, and require applications to understand the option, whereas the latter form are transparent to applications, but enable higher compression than would otherwise be available. Options are applied to either an entire extent or to individual fields.  One possible direction for future work would be automatically inferring the "best" packing options.
+
+## Type attributes
+
+Some of the dataseries properties apply to the entire extent type.  In this case, they are specified as attributes on the ExtentType element.
+
+<table border="1">
+<tr> <th>attribute</th> <th>description</th> </tr>
+
+<tr> <td>namespace</td> <td>Used to make names in a type unique.  Should be a domain name that the creator of the type controls.</td> </tr>
+
+<tr> <td>version</td> <td>Version number for the type in the form major.minor with the semantics that minor versions are only allowed to add new fields, whereas major versions can remove fields, rename fields or change field semantics.  This means that analysis code that can process version 1.x will work on any version 1.y for y >= x, but may or may not work on version 2.0.</td> </tr>
+
+<tr> <td>pack_null_compact</td> <td>Should we remove all of the nullable fields before running the results through compression.  For records with many nullable values this can greatly increase the compression ratio at a cost of additional computation time.  The technical report evaluates this option in the section on the Ellard Traces.</td> </tr>
+
+<tr> <td>pack_pad_record</td> <td>This option controls how the record is padded.  Originally all records were padded to 8 bytes.  For records with only 4 byte or smaller fields, this wastes some amount of space, and hence the option to pad to the maximum column size was added.  The technical report evaluates this option in the section on the 1998 World Cup traces.</td> </tr>
+
+<tr> <td>pack_field_ordering</td> <td>This option controls how the fields are ordered within a record.  It turns out some files compress better with different field orderings.  The technical report evaluates this option in the section on the 1998 World Cup traces.</td> </tr>
+
+</table>
+
+## Field attributes
 
 In addition to the field type, a field may have some attributes.  These attributes primarily affect
 they definition of the field (opt_) or affect the way the field is transformed before compression
@@ -37,28 +59,26 @@ they definition of the field (opt_) or affect the way the field is transformed b
 
 <tr> <td>pack_scale=<i>precision</i></td> <td>This option specifies the precision to use for double values; in particular it means that the double will be multiplied by 1/<i>precision</i>, and rounded to an integer before being compressed, with the reverse transform applied after the data is uncompressed.  This option is useful because values that are stored as doubles sometimes accumulate pseudo-random bits in the low digits.  These pseudo-random bits contain no useful information and reduce the achievable compression. This option improves compression by removing the pseudo-random bits in the low bits of doubles by scaling and rounding the double.  <b>Note:</b>If your values are not integer multiples of <i>scale-value</i>, then specifying this option will generate warnings.  These warnings are intended to help you avoid accidentally losing precision.</td> </tr>
 
+<tr> <td>units=...</td> <td>The units attribute is intended to describe the units for a particular measurement.  Right now it is used with the Int64TimeField to handle different units for time.  Currently supported units are "2^-32 seconds", "nanoseconds", "microseconds."</td> </tr>
+
+<tr> <td>epoch=...</td> <td>The epoch attribute is used with the Int64TimeField to specify the epoch for the time.  The currently supported value is "unix." </td> </tr>
+
 <tr> <td>comment</td> <td>Just a text comment for this field (stored only once in the type extent). While this attribute technically fits with all the "arbitrary" ones, it has become somewhat of a convention.</td> </tr>
 
+<tr> <td>print_true="..."</td> <td>Specify the string to print when a boolean field is true</td> </tr>
+
+<tr> <td>print_false="..."</td> <td>Specify the string to print when a boolean field is false</td> </tr>
+
+<tr> <td>print_format="..."</td> <td>Specify a printf or boost::format-style print specifier for byte, int32, int64, and double fields</td> </tr>
+
+<tr> <td>print_divisor="<i>integer</i>"</td> <td>Specify a divisor for int32 or int64 fields to apply before printing the integer</td> </tr> 
+
+<tr> <td>print_offset="{first, relativeto:<i>field</i>, <i>int64</i>}"</td> <td>Specify that an int64 field should be printed relative to either the first value printed, another field in the same row, or a specific int64. </td> </tr>
+
+<tr> <td>print_multiplier="<i>double</i>"</td> <td>Specify a multiplier for double fields to be applied prior to printing</td> </tr>
+
+<tr> <td>print_style="<i>style</i>"</td> <td>Specify a style for printing variable32 fields.  Current values include maybehex, csv, text</td> </tr>
+
 <tr> <td>...</td> <td>You can put any other XML attributes in provided they don't start with pack or opt, they will just be ignored by the library.</td> </tr>
-</table>
-
-
-# Type attributes
-
-Some of the dataseries properties apply to the entire extent type.  In this case, they are specified as attributes on the ExtentType element.
-
-<table border="1">
-<tr> <th>attribute</th> <th>description</th> </tr>
-
-<tr> <td>namespace</td> <td>Used to make names in a type unique.  Should be a domain name that the creator of the type controls.</td> </tr>
-
-<tr> <td>version</td> <td>Version number for the type in the form major.minor with the semantics that minor versions are only allowed to add new fields, whereas major versions can remove fields, rename fields or change field semantics.  This means that analysis code that can process version 1.x will work on any version 1.y for y >= x, but may or may not work on version 2.0.</td> </tr>
-
-<tr> <td>pack_null_compact</td> <td>Should we remove all of the nullable fields before running the results through compression.  For records with many nullable values this can greatly increase the compression ratio at a cost of additional computation time.  The technical report evaluates this option in the section on the Ellard Traces.</td> </tr>
-
-<tr> <td>pack_pad_record</td> <td>This option controls how the record is padded.  Originally all records were padded to 8 bytes.  For records with only 4 byte or smaller fields, this wastes some amount of space, and hence the option to pad to the maximum column size was added.  The technical report evaluates this option in the section on the 1998 World Cup traces.</td> </tr>
-
-<tr> <td>pack_field_ordering</td> <td>This option controls how the fields are ordered within a record.  It turns out some files compress better with different field orderings.  The technical report evaluates this option in the section on the 1998 World Cup traces.</td> </tr>
-
 </table>
 
