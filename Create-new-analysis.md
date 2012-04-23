@@ -1,4 +1,14 @@
-One of the most common uses of dataseries is to perform an analysis over some existing data file.  Most analysis work on a single [[extent type|Defining types]], although more sophisticated ones like nfsdsanalysis will join multiple extent types together to compute an analysis.  To analyze a single extent type, you would start by running [[dstypes2cxx]] _input.ds_; then edit the resulting output. 
+[[(back to user guide)|Dataseries user guide]]
+
+One of the most common uses of dataseries is to perform an analysis over some existing data file.  Most analysis work on a single [[extent type|Defining types]], although more sophisticated ones like nfsdsanalysis will join multiple extent types together to compute an analysis.  Usually to analyze a single extent type, you would start by running [[dstypes2cxx]] _input.ds_; then edit the resulting output.
+
+# Overview
+
+There are two key concepts in the C++ API provided by DataSeries. The first is that of an _ExtentSeries_, which is an iterator over the rows in at least one extent-type-compatible extent.  When reading a file, the ExtentSeries is initialized with the extent, each row is iterated over, and then the series is reset to use the next extent. The second key concept is that of a _module_, which encapsulates the bulk processing of extents.  A module will take in an extent, iterate over the rows of that extent using the ExtentSeries, and then pass the extent on to the next module.
+
+The row analysis module abstracts out the use of series and extents and provides users with a simple, virtual processRow() function that is called once per row.  If your analysis is extremely simple, for example just adding up a column, then you may want to directly implement the getExtent() function to remove the cost of the per-row virtual function call.  
+
+Most programs will use a SequenceModule to build the sequence of analysis modules so that they can all run in a single pass over a file.  For example, both the nfsdsanalysis and lsfdsanalysis programs take arguments to dynamically determine the modules that will execute during processing. 
 
 # TODO: better examples, the one below works, but uses a number of deprecated features.
 
