@@ -1,3 +1,5 @@
+[[(back to user guide)|Dataseries user guide]]
+
 There are a number of existing programs present in DataSeries that can be useful in working with DataSeries files.  We describe when one of these programs would be used, and sketch the general usage of each program here.  Detailed usage information on a program can be found on that programs manual page.  This page describes the general purpose programs, i.e. ones that work on files with any type.  There are also [[programs that work on specific types|DataSeries type specific analysis]].
 
 Usually when you download DataSeries files from a remote repository, the files will have been compressed with [[bz2|http://www.bzip.org/]] compression. This compression is done so that the files will be a small as possible during transfer. However, bz2 is slow to decompress, and so it is useful to convert the downloaded files to a faster decompression algorithm, and sacrifice increased local storage space space.  The [[dsrepack]] program will perform this conversion.
