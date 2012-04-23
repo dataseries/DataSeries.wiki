@@ -1,3 +1,5 @@
+[[(back to user guide)|Dataseries user guide]]
+
 DataSeries' data model is conceptually very similar to that used by relational databases. Logically, a DataSeries file is composed of an ordered sequence of _records_, where each record is composed from a set of _fields_. Each field has a _field-type_ (e.g., integer, string, double, boolean) and a name. A DataSeries record is analogous to a row in a conventional relational database. We call the type of a row the _extent-type_ because an _extent_ contains a collection of rows with the same fields and field-types.
 
 A dataseries file starts with a file header, is followed by a type extent, zero or more user-data extents, an index extent and a file trailer.  The figure below shows this organization. The extent-type and index extents are the same as the other extents in the file except that their names and extent-types are hard-coded in the library.
