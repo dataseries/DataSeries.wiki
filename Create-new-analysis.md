@@ -4,7 +4,7 @@ One of the most common uses of dataseries is to perform an analysis over some ex
 
 # Example with Block I/O traces.
 
-For example, if you run `dstypes2cxx $PROJECTS/DataSeries/check-data/h03126.ds-littleend`, and edit it to remove most of the fields that you don't need.  You could end up with a program like:
+For example, if you run `dstypes2cxx $PROJECTS/DataSeries/check-data/h03126.ds-littleend`, and edit it to remove most of the fields that you don't need.  You could end up with a program like the following, which is a subset of the program used in the technical report section "Comparison with CSV, MySQL."
 
 ```
 // RowAnalysisModule handles the details of getting each extent and iterating over the rows using
