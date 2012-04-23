@@ -14,6 +14,10 @@ The most recent release was on 2011-06-13. The big change since previous release
 
 A new release is currently (2012-04) being prepared.  If you want to test it, please send mail to lintel-users.  It will include all recent changes to Lintel and DataSeries, packages for additional operating systems, and support for building on FreeBSD, OpenBSD, and MacOS.
 
+# Using DataSeries
+
+The [[DataSeries User Guide|DataSeries User Guide]] describes how to use DataSeries.
+
 # Available data-sets
 Some of the data that we have stored and analyzed is [available for public use](http://apotheca.hpl.hp.com/pub/datasets/).  The SNIA IOTTA working group also makes [data available in DataSeries](http://iotta.snia.org/traces/) and several other formats.  
 
