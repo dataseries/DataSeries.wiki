@@ -1,3 +1,5 @@
+[[(back to user guide)|Dataseries user guide]]
+
 An extent-type in DataSeries is similar to a SQL table create statement in that it defines the field-type of all the fields in a related group of records.  Every extent-type has a name that is intended to be a general description of the record.  We have found that using a naming convention that encodes type and hierarchical information, such as Trace::BlockIO::HPUX, Trace::NFS::common or Trace::NFS::read-write works well, providing information to the user on what is contained, and about extents that may be related (e.g., the Trace::NFS::* names above).  
 
 Extent types are described in XML, which allows us to specify attributes associated both with the entire type, and with each individual field.  Some attributes are parsed and understood by the DataSeries library, while others are used by individual programs.  Since the type is written in XML, users can define additional conventions for their own use.
